@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title">PRI L&S Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-row">
+        <div>
+          <h1 data-i18n="h1">PRI L&S Parameter Change & Downtime Log Form</h1>
+          <p class="sub" data-i18n="sub">Enter parameter/IP change history and downtime/work details</p>
+        </div>
+
+        <div class="lang">
+          <label for="langSelect" class="lang-label" data-i18n="langLabel">Language</label>
+          <select id="langSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="sections">
+      <button class="tab active" data-tab="param" data-i18n="tabParam">Share Parameter/IP Changes</button>
+      <button class="tab" data-tab="down" data-i18n="tabDown">Share Downtime Details</button>
+    </nav>
+
+    <!-- PARAM/IP -->
+    <section id="tab-param" class="panel active">
+      <div class="grid">
+        <label class="field">
+          <span data-i18n="p_site">0. Site</span>
+          <select id="p_site">
+            <option value="" data-i18n="select">Select</option>
+            <option>WA</option><option>WA5</option><option>UC1</option><option>UC2</option>
+            <option>MI1</option><option>MI2</option><option>MI3</option><option>NSE</option><option>L-H</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_eq">1. Equipment No.</span>
+          <input id="p_eq" data-i18n-ph="p_eq_ph" placeholder="e.g., 1-1" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_machine">2-1. Machine</span>
+          <input id="p_machine" data-i18n-ph="p_machine_ph" placeholder="e.g., Lami" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_unit">2-2. Unit</span>
+          <input id="p_unit" data-i18n-ph="p_unit_ph" placeholder="e.g., DTS" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_assy">2-3. Assy</span>
+          <input id="p_assy" data-i18n-ph="p_assy_ph" placeholder="e.g., Final Stack" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_time">3. Change Time</span>
+          <input id="p_time" type="datetime-local" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_by">4. Changed By</span>
+          <input id="p_by" data-i18n-ph="p_by_ph" placeholder="Name" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_param">5. Parameter Changed</span>
+          <input id="p_param" data-i18n-ph="p_param_ph" placeholder="Parameter/IP" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_prev">6. Previous Value</span>
+          <input id="p_prev" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="p_new">7. New Value</span>
+          <input id="p_new" />
+        </label>
+
+        <label class="field full">
+          <span data-i18n="p_reason">8. Reason for Change</span>
+          <textarea id="p_reason" rows="3" data-i18n-ph="p_reason_ph" placeholder="Why was it changed?"></textarea>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnParam" data-i18n="generate">Generate Form</button>
+      </div>
+    </section>
+
+    <!-- DOWNTIME -->
+    <section id="tab-down" class="panel">
+      <div class="grid">
+        <label class="field">
+          <span data-i18n="d_type">Type</span>
+          <select id="d_type">
+            <option value="" data-i18n="select">Select</option>
+            <option value="BM">BM</option>
+            <option value="PD">PD</option>
+            <option value="PM">PM</option>
+            <option value="Production Prep" data-i18n="prodPrep">Production Prep</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_site">0. Site</span>
+          <select id="d_site">
+            <option value="" data-i18n="select">Select</option>
+            <option>WA</option><option>WA5</option><option>UC1</option><option>UC2</option>
+            <option>MI1</option><option>MI2</option><option>MI3</option><option>NSE</option><option>L-H</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_eq">1. Equipment No.</span>
+          <input id="d_eq" data-i18n-ph="d_eq_ph" placeholder="e.g., 2-1" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_machine">2-1. Machine</span>
+          <input id="d_machine" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_unit">2-2. Unit</span>
+          <input id="d_unit" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_assy">2-3. Assy</span>
+          <input id="d_assy" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_occ">3-1. Occurrence Time</span>
+          <input id="d_occ" type="datetime-local" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_done">3-2. Action Completed</span>
+          <input id="d_done" type="datetime-local" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="d_op">4. Operator/Technician</span>
+          <input id="d_op" data-i18n-ph="d_op_ph" placeholder="Name" />
+        </label>
+
+        <label class="field full">
+          <span data-i18n="d_issue">5. Issue/Symptom</span>
+          <textarea id="d_issue" rows="2"></textarea>
+        </label>
+
+        <label class="field full">
+          <span data-i18n="d_cause">6. Cause</span>
+          <textarea id="d_cause" rows="2"></textarea>
+        </label>
+
+        <label class="field full">
+          <span data-i18n="d_action">7. Action Taken</span>
+          <textarea id="d_action" rows="3"></textarea>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnDown" data-i18n="generate">Generate Form</button>
+      </div>
+    </section>
+
+    <section class="output">
+      <div class="output-head">
+        <h2 data-i18n="output">Output</h2>
+        <div class="output-actions">
+          <button id="btnCopy" data-i18n="copy">Copy</button>
+          <button id="btnClear" data-i18n="clear">Clear</button>
+        </div>
+      </div>
+      <textarea id="out" rows="10" data-i18n-ph="out_ph" placeholder="Generated text will appear here"></textarea>
+      <div class="hint" id="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footerTip">
+        Tip: This is a single site with a language toggle. Your choice is saved in your browser.
+      </span>
+    </footer>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
